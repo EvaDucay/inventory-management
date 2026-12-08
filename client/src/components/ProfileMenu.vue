@@ -121,21 +121,26 @@ const handleLogout = () => {
 }
 
 .profile-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-sidebar-hover);
+  border: 1px solid var(--color-sidebar-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background var(--transition-fast);
   font-family: inherit;
 }
 
 .profile-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #334155;
+}
+
+.profile-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .avatar {
@@ -153,25 +158,35 @@ const handleLogout = () => {
 }
 
 .profile-name {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #0f172a;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-sidebar-text-active);
 }
 
 .chevron {
-  color: #64748b;
+  color: var(--color-sidebar-text);
   transition: transform 0.2s ease;
+  /* Dropdown opens upward from the sidebar footer, so point the chevron up when closed */
+  transform: rotate(180deg);
 }
 
 .chevron-open {
-  transform: rotate(180deg);
+  transform: rotate(0deg);
 }
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 280px;
+  /* Opens upward because the menu sits at the bottom of the sidebar */
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  width: 100%;
+  min-width: 240px;
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
